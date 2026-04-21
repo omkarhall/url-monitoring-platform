@@ -17,6 +17,7 @@ class Target(Base):
     is_active = Column(Boolean, nullable=False, default=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+    last_checked_at = Column(DateTime(timezone=True), nullable=True)
 
     check_results = relationship("CheckResult", back_populates="target", cascade="all, delete-orphan")
     incidents = relationship("Incident", back_populates="target", cascade="all, delete-orphan")

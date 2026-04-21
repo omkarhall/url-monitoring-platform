@@ -5,9 +5,9 @@ from app.api.routes_checks import router as checks_router
 from app.api.routes_incidents import router as incidents_router
 from app.core.database import Base, engine
 
-from app.models.target import Target  # noqa: F401
-from app.models.check_result import CheckResult  # noqa: F401
-from app.models.incident import Incident  # noqa: F401
+from app.models.target import Target
+from app.models.check_result import CheckResult
+from app.models.incident import Incident
 
 Base.metadata.create_all(bind=engine)
 

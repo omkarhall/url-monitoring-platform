@@ -1,4 +1,6 @@
 import time
+from datetime import datetime, timezone
+
 import httpx
 from sqlalchemy.orm import Session
 
@@ -11,7 +13,11 @@ def run_target_check(db: Session, target: Target) -> CheckResult:
     start_time = time.perf_counter()
 
     try:
-        response = httpx.request(method=target.method, url=target.url, timeout=10.0)
+        response = httpx.request(
+            method=target.method,
+            url=target.url,
+            timeout=10.0,
+        )
         elapsed_ms = int((time.perf_counter() - start_time) * 1000)
 
         is_success = response.status_code == target.expected_status_code
@@ -25,6 +31,10 @@ def run_target_check(db: Session, target: Target) -> CheckResult:
         )
 
         db.add(check_result)
+
+        # Update the target's last checked time
+        target.last_checked_at = datetime.now(timezone.utc)
+
         db.commit()
         db.refresh(check_result)
 
@@ -47,6 +57,10 @@ def run_target_check(db: Session, target: Target) -> CheckResult:
         )
 
         db.add(check_result)
+
+        # Even failed checks should count as "last checked"
+        target.last_checked_at = datetime.now(timezone.utc)
+
         db.commit()
         db.refresh(check_result)
 
