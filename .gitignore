@@ -1,5 +1,12 @@
 venv/
+backend/venv/
 __pycache__/
-.env
-.pytest_cache/
 *.pyc
+.env
+.DS_Store
+node_modules/
+dist/
+.coverage
+.pytest_cache/
+.idea/
+.vscode/
