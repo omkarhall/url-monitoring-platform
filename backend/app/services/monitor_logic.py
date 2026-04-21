@@ -32,7 +32,7 @@ def run_target_check(db: Session, target: Target) -> CheckResult:
 
         db.add(check_result)
 
-        # Update the target's last checked time
+        # Count every attempt, including failures, as a real check
         target.last_checked_at = datetime.now(timezone.utc)
 
         db.commit()
@@ -58,7 +58,7 @@ def run_target_check(db: Session, target: Target) -> CheckResult:
 
         db.add(check_result)
 
-        # Even failed checks should count as "last checked"
+        # Even failed attempts should update last_checked_at
         target.last_checked_at = datetime.now(timezone.utc)
 
         db.commit()

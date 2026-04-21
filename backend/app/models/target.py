@@ -1,6 +1,6 @@
 from sqlalchemy import Boolean, Column, DateTime, Integer, String
-from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
 
 from app.core.database import Base
 
@@ -19,5 +19,13 @@ class Target(Base):
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
     last_checked_at = Column(DateTime(timezone=True), nullable=True)
 
-    check_results = relationship("CheckResult", back_populates="target", cascade="all, delete-orphan")
-    incidents = relationship("Incident", back_populates="target", cascade="all, delete-orphan")
+    check_results = relationship(
+        "CheckResult",
+        back_populates="target",
+        cascade="all, delete-orphan",
+    )
+    incidents = relationship(
+        "Incident",
+        back_populates="target",
+        cascade="all, delete-orphan",
+    )
