@@ -30,9 +30,8 @@ The system is split into multiple services:
 - **Celery worker** for asynchronous check execution
 - **Celery Beat** for periodic scheduling
 
-```md
 ![Architecture Diagram](./screenshots/architecture-diagram.png)
-```
+
 
 ### High-level flow
 
@@ -132,8 +131,6 @@ Make sure you have installed:
 
 - Docker Desktop
 - Git
-
-That is enough if you are running everything through Docker Compose.
 
 ---
 
