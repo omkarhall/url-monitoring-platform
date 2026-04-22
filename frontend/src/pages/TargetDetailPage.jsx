@@ -11,8 +11,15 @@ function TargetDetailPage() {
   const [checks, setChecks] = useState([]);
   const [incidents, setIncidents] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
 
-  const fetchData = async () => {
+  const fetchData = async (isManualRefresh = false) => {
+    if (isManualRefresh) {
+      setRefreshing(true);
+    } else {
+      setLoading(true);
+    }
+
     try {
       const [targetRes, checksRes, incidentsRes] = await Promise.all([
         api.get(`/targets/${id}`),
@@ -27,6 +34,7 @@ function TargetDetailPage() {
       console.error("Failed to load target details:", error);
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   };
 
@@ -39,7 +47,12 @@ function TargetDetailPage() {
 
   return (
     <div className="page">
-      <Link to="/">← Back to Dashboard</Link>
+      <div className="page-header-row">
+        <Link to="/">← Back to Dashboard</Link>
+        <button onClick={() => fetchData(true)} disabled={refreshing}>
+          {refreshing ? "Refreshing..." : "Refresh"}
+        </button>
+      </div>
 
       <div className="card">
         <h1>{target.name}</h1>
@@ -48,6 +61,12 @@ function TargetDetailPage() {
         <p><strong>Expected Status:</strong> {target.expected_status_code}</p>
         <p><strong>Check Interval:</strong> {target.check_interval_seconds} seconds</p>
         <p><strong>Active:</strong> {target.is_active ? "Yes" : "No"}</p>
+        <p>
+          <strong>Last Checked:</strong>{" "}
+          {target.last_checked_at
+            ? new Date(target.last_checked_at).toLocaleString()
+            : "Never"}
+        </p>
       </div>
 
       <CheckHistory checks={checks} />

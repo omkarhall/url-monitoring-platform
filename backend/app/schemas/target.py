@@ -1,6 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel, HttpUrl
 
+
 class TargetBase(BaseModel):
     name: str
     url: HttpUrl
@@ -9,13 +10,16 @@ class TargetBase(BaseModel):
     check_interval_seconds: int = 60
     is_active: bool = True
 
+
 class TargetCreate(TargetBase):
     pass
+
 
 class TargetResponse(TargetBase):
     id: int
     created_at: datetime
     updated_at: datetime
-    
+    last_checked_at: datetime | None = None
+
     class Config:
         from_attributes = True

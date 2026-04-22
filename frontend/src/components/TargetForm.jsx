@@ -1,7 +1,7 @@
 import { useState } from "react";
 import api from "../services/api";
 
-function TargetForm({ onTargetCreated }) {
+function TargetForm({ onTargetCreated, setMessage }) {
   const [formData, setFormData] = useState({
     name: "",
     url: "",
@@ -29,9 +29,11 @@ function TargetForm({ onTargetCreated }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
+    setMessage(null);
 
     try {
       await api.post("/targets/", formData);
+
       setFormData({
         name: "",
         url: "",
@@ -40,10 +42,12 @@ function TargetForm({ onTargetCreated }) {
         check_interval_seconds: 60,
         is_active: true,
       });
+
+      setMessage({ type: "success", text: "Target created successfully." });
       onTargetCreated();
     } catch (error) {
       console.error("Failed to create target:", error);
-      alert("Failed to create target");
+      setMessage({ type: "error", text: "Failed to create target." });
     } finally {
       setSubmitting(false);
     }
@@ -96,7 +100,7 @@ function TargetForm({ onTargetCreated }) {
       <div className="form-group">
         <label htmlFor="expected_status_code">Expected Status Code</label>
         <p className="helper-text">
-          The HTTP response code that should count as a successful check (e.g. 200).
+          The response code that should count as a successful check, usually 200.
         </p>
         <input
           id="expected_status_code"
